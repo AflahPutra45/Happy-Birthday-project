@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Happy Birthday Aqila As Sahwa! ✨</title>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --pink:    #ff6eb4;
+      --dpink:   #c0447a;
+      --purple:  #b06aff;
+      --dpurple: #7a3dbf;
+      --yellow:  #ffe566;
+      --cyan:    #66ffee;
+      --bg:      #0d0521;
+      --card-bg: rgba(176,106,255,0.10);
+    }
+
+    * { margin:0; padding:0; box-sizing:border-box; }
+
+    body {
+      font-family: 'Press Start 2P', monospace;
+      background: var(--bg);
+      color: #fff;
+      min-height: 100vh;
+      overflow-x: hidden;
+      image-rendering: pixelated;
+      -webkit-font-smoothing: none;
+    }
+
+    /* ── STARS ── */
+    #star-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* ── CONFETTI ── */
+    .cf {
+      position: fixed;
+      width: 8px; height: 8px;
+      pointer-events: none;
+      z-index: 999;
+      animation: cf-fall linear forwards;
+    }
+    @keyframes cf-fall {
+      0%   { transform: translateY(-20px) rotate(0deg);   opacity:1; }
+      100% { transform: translateY(110vh)  rotate(720deg); opacity:0; }
+    }
+
+    /* ── LAYOUT ── */
+    .container {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 48px 20px 60px;
+      gap: 32px;
+      width: 100%;
+      max-width: 100vw;
+    }
+
+    /* ── TITLE ── */
+    .title-wrap { text-align: center; }
+
+    .title {
+      font-size: clamp(14px, 4vw, 28px);
+      letter-spacing: 2px;
+      display: inline-block;
+      animation: bounce 0.6s ease-in-out infinite alternate;
+      text-shadow: 4px 4px 0 var(--pink), 8px 8px 0 var(--purple);
+    }
+    @keyframes bounce {
+      from { transform: translateY(0); }
+      to   { transform: translateY(-10px); }
+    }
+
+    .name-tag {
+      margin-top: 18px;
+      font-size: clamp(10px, 2.5vw, 20px);
+      animation: rainbow 3s linear infinite;
+      text-shadow: 3px 3px 0 rgba(0,0,0,0.4);
+    }
+    @keyframes rainbow {
+      0%   { color: var(--pink); }
+      25%  { color: var(--yellow); }
+      50%  { color: var(--cyan); }
+      75%  { color: var(--purple); }
+      100% { color: var(--pink); }
+    }
+
+    /* ── PIXEL CAKE (canvas) ── */
+    #cake-canvas {
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+      width:  min(288px, 82vw);
+      height: min(288px, 82vw);
+    }
+
+    /* ── HEARTS ROW ── */
+    .hearts {
+      display: flex;
+      gap: clamp(8px, 3vw, 16px);
+      align-items: center;
+      font-size: clamp(18px, 5vw, 24px);
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .heart {
+      display: inline-block;
+      animation: heartbeat 1s ease-in-out infinite;
+    }
+    .heart:nth-child(2) { animation-delay: .2s; }
+    .heart:nth-child(3) { animation-delay: .4s; }
+    .heart:nth-child(4) { animation-delay: .6s; }
+    .heart:nth-child(5) { animation-delay: .8s; }
+    @keyframes heartbeat {
+      0%,100% { transform: scale(1);   }
+      50%      { transform: scale(1.4); }
+    }
+    /* pixel hearts via CSS */
+    .heart svg { width: 28px; height: 28px; image-rendering: pixelated; }
+
+    /* ── MESSAGE CARD ── */
+    .card {
+      background: var(--card-bg);
+      border: 4px solid var(--purple);
+      box-shadow: 6px 6px 0 var(--dpurple), inset 0 0 40px rgba(176,106,255,.08);
+      max-width: 560px;
+      width: 100%;
+      padding: clamp(20px, 6vw, 36px) clamp(16px, 5vw, 32px);
+      position: relative;
+    }
+    .card::after {
+      content: '';
+      position: absolute;
+      inset: 6px;
+      border: 2px dashed rgba(102,255,238,.25);
+      pointer-events: none;
+      animation: dash-spin 6s linear infinite;
+    }
+    @keyframes dash-spin {
+      0%   { border-color: rgba(102,255,238,.25); }
+      50%  { border-color: rgba(255,110,180,.45); }
+      100% { border-color: rgba(102,255,238,.25); }
+    }
+
+    .card-title {
+      font-size: clamp(8px, 2.5vw, 12px);
+      color: var(--yellow);
+      text-align: center;
+      margin-bottom: 20px;
+      text-shadow: 2px 2px 0 var(--dpink);
+    }
+
+    .card-body {
+      font-size: clamp(7px, 2vw, 10px);
+      line-height: 2.6;
+      color: #ddd4ff;
+      text-align: center;
+      word-break: break-word;
+      overflow-wrap: break-word;
+    }
+
+    .card-body p { margin-bottom: 1.4em; }
+    .card-body p:last-child { margin-bottom: 0; }
+
+    .card-from {
+      margin-top: 24px;
+      text-align: right;
+      font-size: clamp(7px, 1.8vw, 9px);
+      color: var(--cyan);
+    }
+
+    /* ── PIXEL BUTTON ── */
+    .pixel-btn {
+      font-family: 'Press Start 2P', monospace;
+      font-size: clamp(8px, 2.5vw, 11px);
+      padding: clamp(12px, 3vw, 14px) clamp(16px, 5vw, 28px);
+      background: var(--pink);
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      border-bottom: 4px solid var(--dpink);
+      border-right:  4px solid var(--dpink);
+      transition: transform .08s, box-shadow .08s;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+    .pixel-btn:hover  { background: #ff90cc; }
+    .pixel-btn:active {
+      transform: translate(4px,4px);
+      border-bottom: none;
+      border-right:  none;
+    }
+
+    /* ── FOOTER ── */
+    .footer {
+      font-size: 8px;
+      color: rgba(255,255,255,.25);
+      text-align: center;
+    }
+
+    /* ── MOBILE TWEAKS ── */
+    @media (max-width: 480px) {
+      .container {
+        padding: 32px 16px 48px;
+        gap: 24px;
+      }
+      .title {
+        font-size: clamp(12px, 5.5vw, 20px);
+        text-shadow: 3px 3px 0 var(--pink), 5px 5px 0 var(--purple);
+        letter-spacing: 1px;
+      }
+      .name-tag {
+        font-size: clamp(9px, 3.5vw, 14px);
+        margin-top: 12px;
+      }
+    }
+
+    @media (max-width: 360px) {
+      .title {
+        font-size: 11px;
+        letter-spacing: 0;
+      }
+      .name-tag { font-size: 9px; }
+      .card-body { font-size: 7px; line-height: 2.4; }
+    }
+
+    /* ── FLOATING SPRITES ── */
+    .floater {
+      position: fixed;
+      pointer-events: none;
+      z-index: 2;
+      font-size: 20px;
+      animation: float-up linear forwards;
+      opacity: 0;
+    }
+    @keyframes float-up {
+      0%   { transform: translateY(0)    rotate(0deg); opacity: .9; }
+      100% { transform: translateY(-80px) rotate(20deg); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+<canvas id="star-canvas"></canvas>
+<div id="cf"></div>
+<div id="floaters"></div>
+
+<div class="container">
+
+  <!-- TITLE -->
+  <div class="title-wrap">
+    <div class="title">★ HAPPY BIRTHDAY ★</div>
+    <div class="name-tag">✨ Aqila As Sahwa ✨</div>
+  </div>
+
+  <!-- PIXEL CAKE -->
+  <canvas id="cake-canvas" width="96" height="96"></canvas>
+
+  <!-- FLOATING PIXEL HEARTS -->
+  <div class="hearts">
+    <span class="heart">💜</span>
+    <span class="heart">⭐</span>
+    <span class="heart">🎀</span>
+    <span class="heart">⭐</span>
+    <span class="heart">💜</span>
+  </div>
+
+  <!-- MESSAGE CARD -->
+  <div class="card">
+    <div class="card-title">[ PESAN SPESIAL ]</div>
+    <div class="card-body">
+      <p>Selamat ulang tahun, Aqila! 🎂</p>
+      <p>Semoga hari istimewamu dipenuhi kebahagiaan dan keajaiban ✨</p>
+      <p>Semoga semua impian &amp; harapanmu terwujud satu per satu 🌟</p>
+      <p>Tetap jadi versi terbaik dirimu, sehat selalu, dan selalu dikelilingi orang-orang yang menyayangimu 🎀</p>
+      <p>Panjang umur &amp; sukses selalu ya! 💜</p>
+    </div>
+    <div class="card-from">— Dengan cinta, Aflah 💜</div>
+  </div>
+
+  <!-- MUSIC BUTTON -->
+  <button class="pixel-btn" id="music-btn" onclick="toggleMusic()">
+    ♪ PLAY MUSIC ♪
+  </button>
+
+  <!-- FOOTER -->
+  <div class="footer">Made with 💜 by Aflah &nbsp;|&nbsp; 2026</div>
+
+</div>
+
+<script>
+/* ===================== STARS ===================== */
+(function () {
+  const canvas = document.getElementById('star-canvas');
+  const ctx    = canvas.getContext('2d');
+  let W, H;
+
+  const stars = [];
+  function initStars() {
+    W = canvas.width  = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+    stars.length = 0;
+    for (let i = 0; i < 140; i++) {
+      stars.push({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        s: Math.random() < .25 ? 4 : 2,
+        p: Math.random() * Math.PI * 2,
+        sp: .5 + Math.random() * 1.5,
+      });
+    }
+  }
+  window.addEventListener('resize', initStars);
+  initStars();
+
+  function drawStars(t) {
+    ctx.clearRect(0, 0, W, H);
+    stars.forEach(s => {
+      const alpha = .3 + .7 * (.5 + .5 * Math.sin(t * s.sp * .001 + s.p));
+      ctx.fillStyle = `rgba(255,255,255,${alpha.toFixed(2)})`;
+      ctx.fillRect(s.x, s.y, s.s, s.s);
+    });
+    requestAnimationFrame(drawStars);
+  }
+  requestAnimationFrame(drawStars);
+})();
+
+/* ===================== PIXEL CAKE ===================== */
+(function () {
+  const canvas = document.getElementById('cake-canvas');
+  const ctx    = canvas.getContext('2d');
+  const S = 4; // grid cell in canvas px (canvas is 96px = 24 cells)
+
+  // palette
+  const _ = null;        // transparent
+  const W = '#ffffff';   // white
+  const C = '#fce4ff';   // cream frosting
+  const P = '#f4a0c8';   // pink cake
+  const D = '#d96496';   // dark pink cake edge
+  const Y = '#ffe566';   // yellow
+  const O = '#ff9933';   // orange flame
+  const R = '#ff4455';   // red candle
+  const B = '#55aaff';   // blue candle
+  const G = '#44dd88';   // green candle
+  const L = '#c8aaee';   // lavender plate
+  const N = '#9966cc';   // dark lavender
+
+  // 24 × 24 pixel art grid
+  const grid = [
+    // 0
+    [_,_,_,_,_,_,_,Y,_,_,_,Y,_,_,_,Y,_,_,_,_,_,_,_,_],
+    // 1
+    [_,_,_,_,_,_,Y,O,Y,_,Y,O,Y,_,Y,O,Y,_,_,_,_,_,_,_],
+    // 2
+    [_,_,_,_,_,_,_,O,_,_,_,O,_,_,_,O,_,_,_,_,_,_,_,_],
+    // 3
+    [_,_,_,_,_,_,_,R,_,_,_,B,_,_,_,G,_,_,_,_,_,_,_,_],
+    // 4
+    [_,_,_,_,_,_,_,R,_,_,_,B,_,_,_,G,_,_,_,_,_,_,_,_],
+    // 5 top frosting
+    [_,_,_,_,_,C,C,C,C,C,C,C,C,C,C,C,C,C,_,_,_,_,_,_],
+    // 6 top tier
+    [_,_,_,_,_,D,P,P,P,P,P,P,P,P,P,P,P,D,_,_,_,_,_,_],
+    // 7
+    [_,_,_,_,_,D,P,P,P,P,P,P,P,P,P,P,P,D,_,_,_,_,_,_],
+    // 8
+    [_,_,_,_,_,D,P,P,P,P,P,P,P,P,P,P,P,D,_,_,_,_,_,_],
+    // 9 mid frosting drip
+    [_,_,_,_,C,C,C,C,W,C,C,C,W,C,C,C,W,C,C,C,_,_,_,_],
+    // 10 drip drops
+    [_,_,_,_,_,_,_,_,W,_,_,_,W,_,_,_,W,_,_,_,_,_,_,_],
+    // 11 mid frosting base
+    [_,_,_,_,C,C,C,C,C,C,C,C,C,C,C,C,C,C,C,C,_,_,_,_],
+    // 12 mid tier
+    [_,_,_,_,D,P,P,P,P,P,P,P,P,P,P,P,P,P,P,D,_,_,_,_],
+    // 13
+    [_,_,_,_,D,P,P,P,Y,P,P,P,Y,P,P,P,Y,P,P,D,_,_,_,_],
+    // 14
+    [_,_,_,_,D,P,P,P,P,P,P,P,P,P,P,P,P,P,P,D,_,_,_,_],
+    // 15
+    [_,_,_,_,D,P,P,P,P,P,P,P,P,P,P,P,P,P,P,D,_,_,_,_],
+    // 16 bottom frosting drip
+    [_,_,C,C,C,C,C,W,C,C,C,W,C,C,C,W,C,C,C,C,C,C,_,_],
+    // 17 drip drops
+    [_,_,_,_,_,_,_,W,_,_,_,W,_,_,_,W,_,_,_,_,_,_,_,_],
+    // 18 bottom frosting base
+    [_,_,C,C,C,C,C,C,C,C,C,C,C,C,C,C,C,C,C,C,C,C,_,_],
+    // 19 bottom tier
+    [_,_,D,P,P,P,P,P,P,P,P,P,P,P,P,P,P,P,P,P,P,D,_,_],
+    // 20
+    [_,_,D,P,P,P,P,P,P,P,P,P,P,P,P,P,P,P,P,P,P,D,_,_],
+    // 21
+    [_,_,D,P,P,P,P,P,P,P,P,P,P,P,P,P,P,P,P,P,P,D,_,_],
+    // 22 plate
+    [_,N,L,L,L,L,L,L,L,L,L,L,L,L,L,L,L,L,L,L,L,L,N,_],
+    // 23
+    [_,_,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,_,_],
+  ];
+
+  let frame = 0;
+  function drawCake() {
+    ctx.clearRect(0, 0, 96, 96);
+    const flicker = Math.sin(frame * 0.25) > 0;
+    frame++;
+
+    for (let row = 0; row < grid.length; row++) {
+      for (let col = 0; col < grid[row].length; col++) {
+        let color = grid[row][col];
+        if (color === null) continue;
+
+        // Animate flame: alternate Y/O colors
+        if (row <= 2) {
+          if (color === Y) color = flicker ? '#ffee22' : '#ffcc00';
+          if (color === O) color = flicker ? '#ff8800' : '#ff6600';
+        }
+
+        ctx.fillStyle = color;
+        ctx.fillRect(col * S, row * S, S, S);
+      }
+    }
+    requestAnimationFrame(drawCake);
+  }
+  drawCake();
+})();
+
+/* ===================== CONFETTI ===================== */
+const COLORS = ['#ff6eb4','#b06aff','#ffe566','#66ffee','#ff9966','#66ff99','#ff5588','#88ddff'];
+
+function spawnConfetti() {
+  const container = document.getElementById('cf');
+  for (let i = 0; i < 28; i++) {
+    setTimeout(() => {
+      const el = document.createElement('div');
+      el.className = 'cf';
+      const sz = [6, 8, 10, 12][Math.floor(Math.random() * 4)];
+      el.style.cssText = [
+        `left:${Math.random()*100}vw`,
+        `background:${COLORS[Math.floor(Math.random()*COLORS.length)]}`,
+        `width:${sz}px`, `height:${sz}px`,
+        `animation-duration:${2.5 + Math.random()*3}s`,
+        `animation-delay:${Math.random()*1.5}s`,
+      ].join(';');
+      container.appendChild(el);
+      setTimeout(() => el.remove(), 7000);
+    }, i * 80);
+  }
+}
+
+spawnConfetti();
+setInterval(spawnConfetti, 4500);
+
+/* ===================== FLOATING EMOJIS ===================== */
+const EMOJIS = ['💜','⭐','🎀','✨','🎊','🌸','🎁','🌟'];
+function spawnFloater() {
+  const el = document.createElement('div');
+  el.className = 'floater';
+  el.textContent = EMOJIS[Math.floor(Math.random() * EMOJIS.length)];
+  el.style.cssText = [
+    `left:${5 + Math.random()*90}vw`,
+    `top:${40 + Math.random()*50}vh`,
+    `animation-duration:${2 + Math.random()*2}s`,
+    `font-size:${16 + Math.floor(Math.random()*3)*4}px`,
+  ].join(';');
+  document.getElementById('floaters').appendChild(el);
+  setTimeout(() => el.remove(), 4500);
+}
+setInterval(spawnFloater, 800);
+
+/* ===================== 8-BIT MUSIC ===================== */
+let audioCtx = null;
+let musicPlaying = false;
+let musicNodes = [];
+
+const BIRTHDAY_NOTES = [
+  // [freq Hz, duration s]
+  [261.63,.25],[261.63,.125],[293.66,.375],[261.63,.375],[349.23,.375],[329.63,.75],
+  [0,.2],
+  [261.63,.25],[261.63,.125],[293.66,.375],[261.63,.375],[392.00,.375],[349.23,.75],
+  [0,.2],
+  [261.63,.25],[261.63,.125],[523.25,.375],[440.00,.375],[349.23,.25],[329.63,.25],[293.66,.375],
+  [0,.2],
+  [466.16,.25],[466.16,.125],[440.00,.375],[349.23,.375],[392.00,.375],[349.23,.75],
+];
+
+function playBirthday(ctx) {
+  let t = ctx.currentTime + 0.05;
+  const nodes = [];
+  BIRTHDAY_NOTES.forEach(([freq, dur]) => {
+    if (freq === 0) { t += dur; return; }
+    const osc  = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.type = 'square';
+    osc.frequency.value = freq;
+    gain.gain.setValueAtTime(0.08, t);
+    gain.gain.exponentialRampToValueAtTime(0.001, t + dur - 0.03);
+    osc.start(t);
+    osc.stop(t + dur);
+    nodes.push(osc);
+    t += dur;
+  });
+  return { nodes, endTime: t };
+}
+
+function toggleMusic() {
+  const btn = document.getElementById('music-btn');
+  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+  if (!musicPlaying) {
+    musicPlaying = true;
+    btn.textContent = '♪ STOP MUSIC ♪';
+
+    function loop() {
+      if (!musicPlaying) return;
+      const { endTime } = playBirthday(audioCtx);
+      const remaining = (endTime - audioCtx.currentTime) * 1000;
+      setTimeout(loop, remaining - 100);
+    }
+    loop();
+  } else {
+    musicPlaying = false;
+    btn.textContent = '♪ PLAY MUSIC ♪';
+    // Create new context to cleanly stop all nodes
+    audioCtx.close();
+    audioCtx = null;
+  }
+}
+</script>
+</body>
+</html>

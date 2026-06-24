@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(start \"\" \"f:/scratch/Happy Birthday project/index.html\")"
+    ]
+  }
+}
